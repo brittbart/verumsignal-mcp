@@ -94,3 +94,10 @@ This server is at **v0.3.0**, an honest pre-1.0 number. It targets API version v
 - **Live ratings can be provisional.** Each debate and press-conference claim says whether its rating is still provisional; ratings become final after the post-event review.
 - **Search is a substring match.** A phrase matches only claims that contain it; when nothing matches, the response says how many claims contain each word.
 - **Data freshness:** the API's cache refreshes every 5 minutes. This server's data is exactly as fresh as that cache.
+
+
+## On Glama
+
+Verum Signal MCP Server is listed on Glama, where you can browse its tools and check its quality score before installing.
+
+[![brittbart/verumsignal-mcp MCP server](https://glama.ai/mcp/servers/brittbart/verumsignal-mcp/badges/score.svg)](https://glama.ai/mcp/servers/brittbart/verumsignal-mcp)
