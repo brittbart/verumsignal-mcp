@@ -8,13 +8,13 @@
     "source": "github"
   },
   "websiteUrl": "https://verumsignal.com/developers",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/brittbart/verumsignal-mcp/releases/download/v0.3.1/verumsignal-mcp-0.3.1.mcpb",
-      "version": "0.3.1",
-      "fileSha256": "d6219f531196a9e018d01efa7d9d989ade102011942ced2fbc64c8e8916c8fb7",
+      "identifier": "https://github.com/brittbart/verumsignal-mcp/releases/download/v0.4.0/verumsignal-mcp-0.4.0.mcpb",
+      "version": "0.4.0",
+      "fileSha256": "1d4f1580dc023473fff28b137805dace776efacb2ede193e782f7b8999f3788e",
       "transport": {
         "type": "stdio"
       },
@@ -25,6 +25,20 @@
           "isRequired": true,
           "isSecret": true,
           "format": "string"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.verumsignal.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your Verum Signal API key: Bearer vs_live_... Get a key at https://verumsignal.com/developers",
+          "isRequired": true,
+          "isSecret": true
         }
       ]
     }

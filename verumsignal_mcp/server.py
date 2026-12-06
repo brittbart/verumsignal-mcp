@@ -18,7 +18,7 @@ import urllib.request, urllib.parse, urllib.error
 try:
     from verumsignal_mcp import __version__
 except ImportError:  # run as a loose file
-    __version__ = "0.3.1"
+    __version__ = "0.4.0"
 
 VS_API_BASE = os.environ.get("VS_API_BASE", "https://api.verumsignal.com")
 VS_API_KEY  = os.environ.get("VS_API_KEY", "")
@@ -212,7 +212,7 @@ TOOLS = [
             "Is a debate or press conference being covered live right now? Returns "
             "the event, its page and its newest rated claims, or, when nothing is "
             "live, the next listed event. Ratings made during live coverage are "
-            "provisional and can be revised within 60 minutes."
+            "provisional and may be revised."
         ),
         "inputSchema": {
             "type": "object",
@@ -307,6 +307,9 @@ TOOLS = [
         }
     }
 ]
+
+for _tool in TOOLS:
+    _tool["annotations"] = {"readOnlyHint": True, "openWorldHint": False}
 
 # ── Tool handlers ─────────────────────────────────────────────────────────────
 

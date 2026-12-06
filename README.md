@@ -20,9 +20,23 @@ Full parameter schemas are in the tool definitions themselves (`verumsignal_mcp/
 
 ## Install & config
 
-Requires Python 3.9+ and no third-party dependencies.
+**Hosted, nothing to install:** connect any MCP client that supports remote servers to `https://api.verumsignal.com/mcp` (Streamable HTTP) and send your key in the `Authorization` header as `Bearer vs_live_...`. The tools are the same as in the local server. In a client that takes a JSON config, for example Claude Code's `.mcp.json`:
 
-**Claude Desktop, one click:** download `verumsignal-mcp-0.3.1.mcpb` from the [latest release](https://github.com/brittbart/verumsignal-mcp/releases/latest) and open it. Claude Desktop installs the server and asks for your API key.
+```json
+{
+  "mcpServers": {
+    "verum-signal": {
+      "type": "http",
+      "url": "https://api.verumsignal.com/mcp",
+      "headers": { "Authorization": "Bearer vs_live_..." }
+    }
+  }
+}
+```
+
+Running the server yourself requires Python 3.9+ and no third-party dependencies.
+
+**Claude Desktop, one click:** download `verumsignal-mcp-0.4.0.mcpb` from the [latest release](https://github.com/brittbart/verumsignal-mcp/releases/latest) and open it. Claude Desktop installs the server and asks for your API key.
 
 **With uv** (nothing to install first):
 
@@ -38,7 +52,7 @@ Requires Python 3.9+ and no third-party dependencies.
 }
 ```
 
-The PyPI package is at 0.2.0 for now, without `search_claims`, `list_event_claims` and `live_now`. To run 0.3.1 with uv before it catches up, use `"args": ["--from", "git+https://github.com/brittbart/verumsignal-mcp", "verumsignal-mcp"]`.
+The PyPI package is at 0.2.0 for now, without `search_claims`, `list_event_claims` and `live_now`. To run 0.4.0 with uv before it catches up, use `"args": ["--from", "git+https://github.com/brittbart/verumsignal-mcp", "verumsignal-mcp"]`.
 
 **With pip:**
 
@@ -66,6 +80,8 @@ What this server sends out: an authenticated `GET` request to `api.verumsignal.c
 
 What it sends back to the calling agent: whatever that API call returns.
 
+The hosted endpoint at `api.verumsignal.com/mcp` runs these same tools next to the API and makes the same API requests, with the caller's key, and nothing added.
+
 What it never touches: this server makes no network connections to anything other than the configured API host, reads and writes no local files, and includes no telemetry or analytics of any kind. It uses only the Python standard library (`json`, `os`, `sys`, `urllib`).
 
 ## Key handling
@@ -77,6 +93,8 @@ You can provide the key two ways:
 1. **In the MCP client's config file**, as shown above. That file then contains a live credential and should be protected like any other secret file (restricted permissions, not committed to version control).
 2. **As an ambient environment variable**, set by your shell or your secrets manager. The server reads the environment regardless of where the variable was set.
 
+With the hosted endpoint, the key travels in the `Authorization` header over HTTPS, is checked exactly as a direct API call is, and is never logged or stored by the endpoint.
+
 ## Rate limits & quota
 
 Your key's tier sets a per-minute rate and a monthly quota; current limits are on [verumsignal.com/developers](https://verumsignal.com/developers). Every tool response includes a `_quota` field showing what is left on both (`rate_limit_remaining`, `monthly_quota_remaining`), so an agent can check before making another call rather than finding out from a 429.
@@ -85,7 +103,7 @@ The rate limiter uses a fixed one-minute wall-clock window, not a sliding window
 
 ## Versioning
 
-This server is at **v0.3.0**, an honest pre-1.0 number. It targets API version v1. Ratings carry the methodology version they were made under. See `CHANGELOG.md` for version history.
+This server is at **v0.4.0**, an honest pre-1.0 number. It targets API version v1. Ratings carry the methodology version they were made under. See `CHANGELOG.md` for version history.
 
 ## Known limitations
 

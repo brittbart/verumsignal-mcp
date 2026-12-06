@@ -2,6 +2,17 @@
 
 All notable changes to the Verum Signal MCP server are documented here.
 
+## [0.4.0] — 2026-12-06
+
+### Added
+
+- **Hosted endpoint, nothing to install: `https://api.verumsignal.com/mcp`.** The same seven tools over Streamable HTTP, for any MCP client that supports remote servers. Send your key as `Authorization: Bearer vs_live_...`. Connecting and listing the tools need no key; every tool call is checked, rate-limited and counted exactly like a direct API call. The MCP Registry lists it next to the bundle.
+- **Every tool is marked read-only** (`readOnlyHint`), so clients can tell that none of them changes anything.
+
+### Changed
+
+- **`live_now` no longer names a 60-minute revision window.** Ratings made during live coverage are described as provisional and subject to revision; each claim still says whether its rating is provisional.
+
 ## [0.3.1] — 2026-11-21
 
 ### Added

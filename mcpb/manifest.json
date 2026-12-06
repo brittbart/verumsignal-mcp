@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "verumsignal-mcp",
   "display_name": "Verum Signal",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Rated political claims from debates, press conferences and the news, with who said each one.",
   "long_description": "Search rated political claims from debates, press conferences and news coverage, see what is being rated live, and get every rated claim from a debate, each with who said it and a link to its page. Requires a Verum Signal API key.",
   "author": {
